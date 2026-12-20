@@ -8,7 +8,8 @@ The new **multiplayer** Deck of Cards is released at https://deck.of.cards, but 
 ## Multiplayer with private hands (this fork)
 
 This fork adds a self-hostable multiplayer table with a host-controlled
-**private hands** toggle: when enabled, players can only see their own cards.
+**private hands** toggle: when enabled (the default), players can only see
+their own cards; the host can switch to open hands for cooperative games.
 Hiding is enforced server-side — the face of a card in another player's hand
 is never sent over the wire, so it can't be revealed from devtools.
 

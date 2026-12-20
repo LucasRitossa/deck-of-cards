@@ -123,7 +123,8 @@
     $name.textContent = meName + (isHost ? ' (host)' : '')
     $status.innerHTML =
       '<span class="pill">' + esc(state.players.length) + ' player' + (state.players.length === 1 ? '' : 's') + '</span>' +
-      (state.privateHands ? '<span class="pill private">private hands: you can only see your own cards</span>' : '')
+      (isHost ? '' : '<span class="pill">host: ' + esc(nameOf(state.host)) + '</span>') +
+      (state.privateHands ? '<span class="pill private">private hands: you can only see your own cards</span>' : '<span class="pill">open hands: everyone sees all cards</span>')
 
     state.cards.forEach(function (cv) {
       var entry = cardsById[cv.id]

@@ -48,21 +48,26 @@ async function main () {
 
     assert(a.state && a.state.host === a.state.you, 'first client becomes host')
     assert(b.state && b.state.host !== b.state.you, 'second client is not host')
+    assert(a.state.privateHands === true, 'private hands is ON by default')
     assert(a.state.cards.every((c) => c.rank === null), 'fresh deck is all face-down, no faces leaked')
 
     send(b, { type: 'take', id: 5 })
     await sleep(200)
     assert(card(b, 5).owner === b.state.you && card(b, 5).rank !== null, 'Bob sees his own taken card')
-    assert(card(a, 5).rank !== null, 'public mode: Alice sees Bob\'s hand card')
+    assert(card(a, 5).rank === null && card(a, 5).suit === null, 'default private mode: Alice cannot see Bob\'s card face')
 
-    send(b, { type: 'setPrivate', on: true })
+    send(b, { type: 'setPrivate', on: false })
     await sleep(200)
-    assert(a.state.privateHands === false, 'non-host cannot toggle private hands')
+    assert(a.state.privateHands === true, 'non-host cannot toggle private hands')
+
+    send(a, { type: 'setPrivate', on: false })
+    await sleep(200)
+    assert(a.state.privateHands === false, 'host toggles private hands off')
+    assert(card(a, 5).rank !== null, 'open mode: Alice sees Bob\'s hand card')
 
     send(a, { type: 'setPrivate', on: true })
     await sleep(200)
-    assert(a.state.privateHands === true, 'host toggles private hands on')
-    assert(card(a, 5).rank === null && card(a, 5).suit === null, 'private mode: Alice cannot see Bob\'s card face')
+    assert(card(a, 5).rank === null, 'host toggles private back on, Bob\'s card hidden again')
     assert(card(b, 5).rank !== null, 'private mode: Bob still sees his own card')
 
     send(a, { type: 'flip', id: 7 })

@@ -63,7 +63,7 @@ const server = http.createServer((req, res) => {
 // Game state
 // ---------------------------------------------------------------------------
 
-let privateHands = false
+let privateHands = true // hands hidden from other players unless host turns it off
 let zTop = 52
 let cards = freshDeck() // id -> {id, rank, suit, x, y, z, faceUp, owner}
 
