@@ -5,6 +5,26 @@
 
 The new **multiplayer** Deck of Cards is released at https://deck.of.cards, but will have its cards library open sourced soon here!
 
+## Multiplayer with private hands (this fork)
+
+This fork adds a self-hostable multiplayer table with a host-controlled
+**private hands** toggle: when enabled, players can only see their own cards.
+Hiding is enforced server-side — the face of a card in another player's hand
+is never sent over the wire, so it can't be revealed from devtools.
+
+```sh
+npm install
+npm run multiplayer   # serves on PORT (default 8080)
+```
+
+Open the page on several devices. The first player to join is the host and
+gets the **Private hands** toggle plus **Shuffle & reset** and **Deal 5**
+buttons. Drag cards around the table, tap a table card to flip it, drag a
+card into the strip at the bottom to take it into your hand, and drag it
+back out to play it face-up.
+
+Run the protocol tests with `node multiplayer/smoke-test.js`.
+
 ## Old version
 
 Pure vanilla JS (+ CSS3) – no dependencies, by [Juha Lindstedt](https://github.com/pakastin) & [contributors](https://github.com/pakastin/deck-of-cards/graphs/contributors).
